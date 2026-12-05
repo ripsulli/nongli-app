@@ -1,0 +1,14 @@
+{
+  "appId": "com.ripsulli.nongli",
+  "appName": "nongli",
+  "webDir": "www",
+  "backgroundColor": "#3e78cf",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css"
+    }
+  }
+}

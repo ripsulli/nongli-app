@@ -1,0 +1,23 @@
+{
+  "name": "nongli-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "nongli – Capacitor Android app",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build:web": "node build-web.mjs",
+    "setup": "npm run build:web && npx cap add android && node android-setup.mjs",
+    "sync": "npm run build:web && npx cap sync android && node android-setup.mjs",
+    "apk": "npm run sync && cd android && ./gradlew assembleRelease",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}
