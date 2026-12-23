@@ -2,7 +2,7 @@
   "appId": "com.ripsulli.nongli",
   "appName": "nongli",
   "webDir": "www",
-  "backgroundColor": "#3e78cf",
+  "backgroundColor": "#6b979f",
   "android": {
     "allowMixedContent": false
   },

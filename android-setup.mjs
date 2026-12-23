@@ -55,15 +55,18 @@ console.log(`android-setup: versionName ${versionName}, versionCode ${versionCod
 if (existsSync('assets/icon.png')) {
   const hasSplash = existsSync('assets/splash.png');
   try {
-    execSync('npx capacitor-assets generate --android --iconBackgroundColor "#3e78cf" --iconBackgroundColorDark "#25446f" --splashBackgroundColor "#3e78cf" --splashBackgroundColorDark "#25446f"', { stdio: 'inherit' });
+    execSync('npx capacitor-assets generate --android --iconBackgroundColor "#6b979f" --iconBackgroundColorDark "#33595a" --splashBackgroundColor "#6b979f" --splashBackgroundColorDark "#33595a"', { stdio: 'inherit' });
   } catch (e) {
     console.warn('android-setup: icon generation failed (build continues with default icon).');
   }
   if (!hasSplash) {
     // No custom splash image: use a plain brand-colour splash instead of the Capacitor logo.
     const res = `${APP}/src/main/res`;
+    const xml = c => `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="nongli_splash_bg">${c}</color>\n</resources>\n`;
     mkdirSync(`${res}/values`, { recursive: true });
-    writeFileSync(`${res}/values/nongli_colors.xml`, '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="nongli_splash_bg">#3e78cf</color>\n</resources>\n');
+    mkdirSync(`${res}/values-night`, { recursive: true });
+    writeFileSync(`${res}/values/nongli_colors.xml`, xml('#6b979f'));
+    writeFileSync(`${res}/values-night/nongli_colors.xml`, xml('#33595a'));
     const sp = `${res}/values/styles.xml`;
     if (existsSync(sp)) writeFileSync(sp, readFileSync(sp, 'utf8').replace('@drawable/splash', '@color/nongli_splash_bg'));
   }
